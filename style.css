@@ -42,6 +42,7 @@ body[data-theme="dark"]{
   --weatherBodyBg: var(--black);
   --goalsBodyBg: var(--black);
   --headerBorder: var(--dullWhite);
+  --goalInputText: var(--dullWhite);
 }
 
 body[data-theme="light"]{
@@ -74,6 +75,7 @@ body[data-theme="light"]{
   --weatherBodyBg: var(--yellow);
   --goalsBodyBg: var(--blue);
   --headerBorder: var(--headBorder);
+  --goalInputText: var(--black);
 }
 
 *{
@@ -746,7 +748,7 @@ header{
   background: var(--inputBg);
   border: 1px solid #00f2fe;
   border-radius: 50px 0 50px 0px;
-  color: var(--black);
+  color: var(--goalInputText);
   font-family: var(--font-body);
   font-size: 20px;
   padding: 14px 18px;
