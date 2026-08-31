@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <title>Productovity Dashboard</title>
+  </head>
+  <body data-theme="light">
+    <main id="dashboard-view">
+      <header>
+        <div><span class="logo">Productivity Dashboard</span></div>
+        <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <div>
+          <button class="themeBtn"><i class="ri-moon-fill"></i> Dark</button>
+        </div>
+      </header>
+      <section class="card-grid">
+        <article
+          class="tool-card"
+          data-tool="todo"
+          style="background: var(--tealCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"><i class="ri-todo-line"></i></span>
+            <!-- <span class="card-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Todo List</h2>
+          <p class="card-desc">
+            Track daily tasks, check them off, keep the noise out of your head.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric"><strong id="todo-count"></strong></span>
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+        <article
+          class="tool-card"
+          data-tool="planner"
+          style="background: var(--purpleCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"
+              ><i class="ri-calendar-check-fill"></i
+            ></span>
+            <!-- <span class="card-status status-idle" id="planner-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Daily Planner</h2>
+          <p class="card-desc">
+            Block your hours, plan your day, know what's next before it happens.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric"
+              ><strong id="planner-count-card"></strong
+            ></span>
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+        <article
+          class="tool-card"
+          data-tool="quote"
+          style="background: var(--pinkCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"><i class="ri-chat-1-line"></i></span>
+            <!-- <span class="card-status status-idle" id="quote-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Motivation Quote</h2>
+          <p class="card-desc">
+            A fresh line of encouragement whenever you need a nudge forward.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric"
+              >New quote <strong id="quote-freq">daily</strong></span
+            >
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+        <article
+          class="tool-card"
+          data-tool="pomodoro"
+          style="background: var(--orangeCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"><i class="ri-timer-line"></i></span>
+            <!-- <span class="card-status status-idle" id="pomodoro-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Pomodoro Timer</h2>
+          <p class="card-desc">
+            Work in focused sprints, rest on purpose, protect your attention.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric"
+              ><strong id="pomodoro-card-count">0 sessions today</strong></span
+            >
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+        <article
+          class="tool-card"
+          data-tool="weather"
+          style="background: var(--yellowCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"><i class="ri-cloud-fill"></i></span>
+            <!-- <span class="card-status status-idle" id="weather-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Weather Widget</h2>
+          <p class="card-desc">
+            Check the sky before you plan your day around it.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric" id="weather-card-location"
+              >No location set</span
+            >
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+        <article
+          class="tool-card"
+          data-tool="goals"
+          style="background: var(--blueCard)"
+        >
+          <div class="card-top">
+            <span class="card-icon"><i class="ri-focus-2-line"></i></span>
+            <!-- <span class="card-status status-idle" id="goals-status">Not started</span> -->
+          </div>
+          <h2 class="card-title">Daily Goals</h2>
+          <p class="card-desc">
+            Set the three things that matter today, and watch them get done.
+          </p>
+          <div class="card-footer">
+            <span class="card-metric"
+              ><strong id="goals-count">0</strong> /
+              <strong id="goals-total">0</strong> completed</span
+            >
+            <span class="card-arrow">→</span>
+          </div>
+        </article>
+      </section>
+    </main>
+    <section class="tool-page" id="page-todo">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon"><i class="ri-task-fill"></i></span>
+          <h1>Todo List</h1>
+        </div>
+         <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <span class="tool-header-tag" id="todo-header-tag"></span>
+      </header>
+      <div class="tool-body">
+        <div class="todo-app">
+          <form class="todo-input-row" id="todo-form">
+            <input
+              type="text"
+              id="todo-input"
+              class="todo-input"
+              placeholder="What needs to get done?"
+            />
+            <button type="submit" class="todo-add-btn">
+              <span>Add Task</span>
+              <span>+</span>
+            </button>
+          </form>
+
+          <div class="todo-toolbar">
+            <div
+              class="todo-filters"
+              id="todo-filters"
+              role="tablist"
+              aria-label="Filter tasks"
+            >
+              <button
+                class="todo-filter is-active"
+                data-filter="all"
+                type="button"
+              >
+                All
+              </button>
+              <button class="todo-filter" data-filter="active" type="button">
+                Active
+              </button>
+              <button class="todo-filter" data-filter="important" type="button">
+                Important
+              </button>
+              <button class="todo-filter" data-filter="completed" type="button">
+                Completed
+              </button>
+            </div>
+            <button
+              class="todo-clear-btn"
+              id="todo-clear-completed"
+              type="button"
+            >
+              Clear completed
+            </button>
+          </div>
+
+          <div id="todoContainer" class="todo-list"></div>
+          <div class="todo-empty" id="todo-empty">
+            <span class="todo-empty-icon"><i class="ri-task-line"></i></span>
+            <p>
+              <strong>Nothing here yet.</strong><br />Add your first task above
+              to get started.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tool-page" id="page-planner">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon"
+            ><i class="ri-calendar-check-line"></i
+          ></span>
+          <h1>Daily Planner</h1>
+        </div>
+         <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <span class="tool-header-tag" id="planner-count-head"> Planned</span>
+      </header>
+
+      <div class="tool-body">
+        <div class="planner-app">
+          <p class="planner-sub" id="planner-date">Today Time</p>
+          <div class="planner-list" id="planner-list"></div>
+        </div>
+      </div>
+    </section>
+    <section class="tool-page" id="page-quote">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon"
+            ><i class="ri-chat-quote-fill"></i
+          ></span>
+          <h1>Motivation Quote</h1>
+        </div>
+         <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <span class="tool-header-tag" id="quote-header-tag">Ready</span>
+      </header>
+
+      <div class="tool-body">
+        <div class="quote-card" id="quote-card">
+          <span class="quote-mark" aria-hidden="true"
+            ><i class="ri-double-quotes-l"></i
+          ></span>
+          <p class="quote-text" id="quote-text">Loading a bit of motivation…</p>
+          <p class="quote-author" id="quote-author"></p>
+          <button class="quote-btn" id="quote-refresh-btn" type="button">
+            <span id="quote-btn-label">New Quote</span>
+            <span class="quote-btn-icon" aria-hidden="true"
+              ><i class="ri-refresh-line"></i
+            ></span>
+          </button>
+          <p class="quote-error" id="quote-error"></p>
+        </div>
+      </div>
+    </section>
+    <section class="tool-page" id="page-pomodoro">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon"><i class="ri-timer-fill"></i></span>
+          <h1>Pomodoro Timer</h1>
+        </div>
+         <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <span class="tool-header-tag" id="pomodoro-header-count"
+          >0 sessions today</span
+        >
+      </header>
+
+      <div class="tool-body">
+        <div class="pomodoro-card">
+          <span class="pomodoro-session-label" id="pomodoro-session-label"
+            >Work Session</span
+          >
+
+          <div class="pomodoro-ring" id="pomodoro-ring">
+            <span class="pomodoro-time" id="pomodoro-time"></span>
+          </div>
+
+          <div class="pomodoro-controls">
+            <button
+              class="pomodoro-btn pomodoro-btn-primary"
+              id="pomodoro-start-btn"
+              type="button"
+            >
+              Start
+            </button>
+            <button class="pomodoro-btn" id="pomodoro-reset-btn" type="button">
+              Reset
+            </button>
+          </div>
+
+          <div
+            class="pomodoro-modes"
+            id="pomodoro-modes"
+            role="tablist"
+            aria-label="Session length"
+          >
+            <button
+              class="pomodoro-mode is-active"
+              data-mode="work"
+              type="button"
+            >
+              Work · 25:00
+            </button>
+            <button class="pomodoro-mode" data-mode="short" type="button">
+              Short Break · 5:00
+            </button>
+            <button class="pomodoro-mode" data-mode="long" type="button">
+              Long Break · 15:00
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tool-page" id="page-weather">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon"
+            ><i class="ri-sun-cloudy-line"></i
+          ></span>
+          <h1>Weather Widget</h1>
+        </div>
+        <span class="tool-header-tag" id="weather-header-location"
+          >No location</span
+        >
+      </header>
+
+      <div class="tool-body">
+        <div class="weather-app">
+          <form class="weather-search-row" id="weather-search-form">
+            <input
+              type="text"
+              id="weather-search-input"
+              class="weather-search-input"
+              placeholder="Search a city…"
+              autocomplete="off"
+              aria-label="City name"
+            />
+            <button type="submit" class="weather-search-btn">Search</button>
+            <button
+              type="button"
+              class="weather-locate-btn"
+              id="weather-locate-btn"
+            >
+              📍 Use my location
+            </button>
+          </form>
+
+          <div class="weather-card" id="weather-card">
+            <div class="weather-state" id="weather-state-idle">
+              <span class="weather-state-icon">🌍</span>
+              <p>
+                <strong>No location set yet.</strong><br />Search a city or use
+                your current location above.
+              </p>
+            </div>
+
+            <div
+              class="weather-state"
+              id="weather-state-loading"
+              style="display: none"
+            >
+              <span class="weather-state-icon weather-spin">⏳</span>
+              <p>Fetching current conditions…</p>
+            </div>
+
+            <div
+              class="weather-state"
+              id="weather-state-error"
+              style="display: none"
+            >
+              <span class="weather-state-icon">⚠️</span>
+              <p id="weather-error-text">Couldn't load weather. Try again.</p>
+            </div>
+
+            <div
+              class="weather-result"
+              id="weather-result"
+              style="display: none"
+            >
+              <div class="weather-result-top">
+                <div>
+                  <p class="weather-location" id="weather-location">—</p>
+                  <p class="weather-temp" id="weather-temp">--°</p>
+                  <p class="weather-condition" id="weather-condition">—</p>
+                </div>
+                <div>
+                  <span class="weather-icon" id="weather-icon">☀️</span>
+                </div>
+              </div>
+              <div class="weather-details">
+                <div class="weather-detail">
+                  <span class="weather-detail-label">Feels like</span>
+                  <span class="weather-detail-value" id="weather-feels"
+                    >--°</span
+                  >
+                </div>
+                <div class="weather-detail">
+                  <span class="weather-detail-label">Humidity</span>
+                  <span class="weather-detail-value" id="weather-humidity"
+                    >--%</span
+                  >
+                </div>
+                <div class="weather-detail">
+                  <span class="weather-detail-label">Wind</span>
+                  <span class="weather-detail-value" id="weather-wind"
+                    >-- km/h</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tool-page" id="page-goals">
+      <header>
+        <button class="back-btn">
+          <i class="ri-contract-left-line"></i> Dashboard
+        </button>
+        <div class="tool-header-title">
+          <span class="tool-header-icon">🎯</span>
+          <h1>Daily Goals</h1>
+        </div>
+         <div class="datetime">
+          <span class="current-time">00:00:00</span>
+          <span class="current-date">Day, Month Date</span>
+          <!-- <span class="current-period">Day time</span> -->
+        </div>
+        <span class="tool-header-tag" id="goals-header-tag">0 / 0 done</span>
+      </header>
+
+      <div class="tool-body">
+        <div class="goals-app">
+          <form class="goals-input-row" id="goals-form">
+            <input
+              type="text"
+              id="goals-input"
+              class="goals-input"
+              placeholder="What's one goal for today?"
+              autocomplete="off"
+              maxlength="140"
+              aria-label="New goal"
+            />
+            <button type="submit" class="goals-add-btn">
+              <span>Add Goal</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </form>
+
+          <div class="goals-progress-block">
+            <div class="goals-progress-top">
+              <span id="goals-progress-label">0 of 0 completed</span>
+              <span id="goals-progress-pct">0%</span>
+            </div>
+            <div class="goals-progress-bar">
+              <div class="goals-progress-fill" id="goals-progress-fill"></div>
+            </div>
+          </div>
+
+          <ul class="goals-list" id="goals-list" aria-live="polite"></ul>
+
+          <div class="goals-empty" id="goals-empty">
+            <span class="goals-empty-icon">🎯</span>
+            <p>
+              <strong>No goals yet.</strong><br />Add the first thing you want
+              to get done today.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1019 @@
+:root{
+  --blue:   #3B9EFF;
+  --purple: #8B5CF6;
+  --pink:   #FF4D8D;
+  --orange: #FF8A3D;
+  --teal:   #2DD4BF;
+  --yellow: #FFD23F;
+  --pink-white: #FFF0F5;
+  --black:  #000000;
+  --white:    #ffffff;
+  --dullWhite:    #979797;
+  --headBorder: #00f2fe;
+}
+
+body[data-theme="dark"]{
+  --themeBtnColor: var(--dullWhite);
+  --themeBtnBg: var(--black);
+  --tealCard: var(--black);
+  --purpleCard: var(--black);
+  --pinkCard: var(--black);
+  --orangeCard: var(--black);
+  --yellowCard: var(--black);
+  --blueCard: var(--black);
+  --toolCardText: var(--dullWhite);
+  --toolCardBorder: var(--dullWhite);
+  --cardIcon: var(--dullWhite);
+  --headerBg: var(--black);
+  --headerTime: var(--dullWhite);
+  --afternoonBg: linear-gradient(135deg, #102b31, #fefefe);
+  --morningBg: linear-gradient(135deg, #2b1710, #f8f9f9);
+  --eveningBg: linear-gradient(135deg, #2f2412, #faf8f8);
+  --nightBg :linear-gradient(135deg, #121925, #f8f9fa);
+  --todoBtnBg: var(--black);
+  --textColor: var(--dullWhite);
+  --inputBg: var(--black);
+  --todoBodyBg: var(--black);
+  --todoIcon: var(--dullWhite);
+  --plannerBodyBg: var(--black);
+  --plannerIcon: var(--dullWhite);
+  --quoteBodyBg: var(--black);
+  --pomoBodyBg: var(--black);
+  --weatherBodyBg: var(--black);
+  --goalsBodyBg: var(--black);
+  --headerBorder: var(--dullWhite);
+}
+
+body[data-theme="light"]{
+  --themeBtnColor: #000000;
+  --themeBtnBg: #ffffff;
+  --tealCard: var(--teal);
+  --purpleCard: var(--purple);
+  --pinkCard: var(--pink);
+  --orangeCard: var(--orange);
+  --yellowCard: var(--yellow);
+  --blueCard: var(--blue);
+  --toolCardText: var(--white);
+  --toolCardBorder: var(--white);
+  --cardIcon: var(--white);
+  --headerBg: var(--pink-white);
+  --headerTime: var(--black);
+  --afternoonBg: linear-gradient(135deg, #4ad4f7, #fefefe);
+  --morningBg: linear-gradient(135deg, #f47954, #f8f9f9);
+  --eveningBg: linear-gradient(135deg, #e6b156, #faf8f8);
+  --nightBg :linear-gradient(135deg, #121925, #f8f9fa);
+  --todoBtnBg: var(--teal);
+  --textColor: var(--black);
+  --inputBg: var(--pink-white);
+  --todoBodyBg: var(--teal);
+  --todoIcon: var(--white);
+  --plannerBodyBg: var(--purple);
+  --plannerIcon: var(--black);
+  --quoteBodyBg: var(--pink);
+  --pomoBodyBg: var(--orange);
+  --weatherBodyBg: var(--yellow);
+  --goalsBodyBg: var(--blue);
+  --headerBorder: var(--headBorder);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html ,body{
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+  transition: background 0.5s ease;
+}
+
+body.morning {
+  background: var(--morningBg);
+}
+
+body.afternoon {
+  background: var(--afternoonBg);
+}
+
+body.evening {
+  background: var(--eveningBg);
+}
+
+body.night {
+  background: var(--nightBg);
+}
+
+main{
+    width: 100%;
+    height: 100%;
+}
+
+header{
+    width: 100%;
+    height: 20px;
+    background-color: var(--headerBg);
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 50px;
+    align-items: center;
+    border-bottom: 2px solid var(--headerBorder);
+    border-radius: 0 0 45px 45px;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5), 
+                0 0 20px rgba(0, 242, 254, 0.2);
+    position: fixed;
+    top: 0;            
+    left: 0;
+}
+
+.themeBtn{
+    border: none;
+    outline: none;
+    background-color: var(--themeBtnBg);
+    color: var(--themeBtnColor);
+    padding: 5px 30px;
+    font-size: 20px;
+    border: 1px solid #00f2fe;
+    border-radius: 50px 0 50px 0px;
+    box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+    cursor: pointer;            
+}
+
+.themeBtn:hover{
+     filter: brightness(1.08); transform: translateY(-1px);
+}
+
+.themeBtn:active{ transform: translateY(0); }
+
+.logo{
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid var(--orange);
+    padding: 5px 40px;
+    border-radius: 50px;
+    background-color: #fbdee8;
+}
+
+.datetime{
+  color: var(--headerTime);
+}
+
+.card-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 32px;
+  margin-top: 70px;
+}
+
+.tool-card{
+  border-top: 4px solid var(--black);
+  border-radius: 15px;
+  padding: 24px;
+  word-break: break-word;
+  cursor: pointer;
+  color: var(--toolCardText);
+}
+
+.tool-header-tag{
+  color: var(--textColor);
+}
+
+.card-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-icon{ 
+    font-size: 26px;
+    color: var(--cardIcon); 
+}
+
+.card-title{ 
+    font-size: 19px; 
+    font-weight: 700; 
+    margin-bottom: 8px; 
+}
+
+.card-desc{ 
+    font-size: 13.5px; 
+    line-height: 1.55; 
+    min-height: 42px; 
+}
+
+.card-footer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--toolCardBorder);
+}
+
+
+.tool-page{ 
+    display: none; 
+    flex-direction: column; 
+    min-height: 100vh;
+}
+
+.tool-header-title{
+  display: flex;
+  align-items:center ;
+  gap: 10px;
+  color: var(--textColor);
+}
+
+.tool-header-icon{
+  font-size: 24px;
+}
+
+.back-btn{
+    border: none;
+    outline: none;
+    background-color: var(--black);
+    color: var(--white);
+    padding: 5px 30px;
+    font-size: 20px;
+    border: 1px solid #00f2fe;
+    border-radius: 50px 0 50px 0px;
+    box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+    cursor: pointer;
+}
+
+.back-btn:hover{
+     filter: brightness(1.08); transform: translateY(-1px);
+}
+
+.back-btn:active{ transform: translateY(0); }
+
+.tool-body{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  margin-top: 70px;
+}
+
+.todo-app{
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.todo-input-row{
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input{
+  flex: 1;
+  background: var(--inputBg);
+  border: 1px solid #00f2fe;
+  border-radius: 50px 0 50px 0px;
+  color: var(--textColor);
+  font-family: var(--font-body);
+  font-size: 20px;
+  padding: 14px 18px;
+  border-radius: 30px;
+  outline: none;
+}
+.todo-input:focus{
+  border-color: #00f2fe;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.todo-add-btn{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--todoBtnBg);
+  color: var(--textColor);
+  border: none;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 0 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  border-color: #00f2fe;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+.todo-add-btn:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+.todo-add-btn:active{ transform: translateY(0); }
+
+.todo-toolbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.todo-filters{
+  display: flex;
+  gap: 6px;
+  background: var(--todoBodyBg);
+  border-color: #00f2fe;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+  padding: 4px;
+  border-radius: 30px;
+}
+.todo-filter{
+  background: transparent;
+  border: none;
+  color: var(--textColor);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.todo-filter.is-active{
+  background: var(--white);
+  color: #0B0E1A;
+}
+
+.todo-clear-btn{
+  background: var(--todoBodyBg);
+  border: none;
+  color: var(--textColor);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border-color: #00f2fe;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+.todo-clear-btn:hover{ color: darkred; }
+
+.todo-empty{
+  display: block;
+  text-align: center;
+  padding: 50px 20px;
+}
+.todo-empty.is-visible{ 
+    display: block; 
+}
+.todo-empty-icon{ 
+    font-size: 32px; display: block; margin-bottom: 12px; 
+}
+.todo-empty p{ 
+    font-size: 13.5px; line-height: 1.6; 
+}
+.todo-empty strong{ 
+    color: var(--text-1); 
+}
+
+.todo-list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.todo-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--todoBodyBg);
+  padding: 13px 14px;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.todo-text{
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.4;
+  word-break: break-word;
+  color: var(--textColor);
+}
+
+.todo-actions{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    text-decoration-color: var(--white);
+}
+
+.important-btn{
+  border: none;
+  outline: none;
+  background-color: inherit;
+  cursor: pointer;
+}
+
+.delete-btn{
+  border: none;
+  outline: none;
+  background-color: inherit;
+  cursor: pointer;
+}
+
+.delete-btn i{
+  font-size: 24px;
+  color: var(--todoIcon);
+}
+
+.delete-btn i:hover{
+  color: darkred;
+}
+
+.important-btn i{
+  font-size: 24px;
+  color: var(--todoIcon);
+}
+
+.important-btn i:hover{
+   color: var(--orange);
+}
+
+.todo-item.important{
+    box-shadow: inset 0 0 0 4px var(--orange); 
+}
+
+.complete-checkbox{
+  width: 20px;
+  height: 20px;
+}
+
+.todo-text{
+  font-size: 20px;
+}
+
+.planner-app{
+  background-color: var(--plannerBodyBg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 40px;
+  font-size: 24px;
+  width: 50%;
+  border-radius: 10px;
+}
+
+.planner-time-span{
+  width: 150px;
+  color: var(--textColor);
+}
+
+.planner-sub{
+  color: var(--textColor);
+}
+
+.planner-row{
+  width: 100%;
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.planner-row input{
+  background-color: var(--inputBg);
+  width: 75%;
+  height: 40px;
+  font-size: 20px;
+  border: none;
+  outline: none;
+  padding-left: 10px;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  color: var(--textColor);
+}
+
+.planner-row input:hover{
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.planner-delete{
+  border: none;
+  outline: none;
+  background-color: inherit;
+  cursor: pointer;
+}
+
+.planner-delete i{
+  font-size: 20px;
+  color: var(--plannerIcon);
+}
+
+.planner-delete i:hover{
+  color: darkred;
+}
+
+.quote-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: 80%;
+  min-height: 400px;
+  background-color: var(--quoteBodyBg);
+  padding: 10px 50px;
+  color: var(--white);
+  font-size: 28px;
+  border: 1px solid var(--black);
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.quote-btn{
+  border: none;
+  outline: none;
+  background-color: var(--white);
+  padding: 20px 50px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pomodoro-card{
+  background-color: var(--pomoBodyBg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.pomodoro-session-label{
+  font-size: 28px;
+  color: var(--textColor);
+}
+
+.pomodoro-ring{
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+  background-color: var(--toolCardText);
+  padding: 20px;
+}
+
+.pomodoro-time{
+  font-size: 24px;
+}
+
+.pomodoro-controls{
+  display: flex;
+  gap: 10px;
+}
+
+.pomodoro-btn{
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+  background-color: var(--toolCardText);
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.pomodoro-modes{
+  display: flex;
+  gap: 10px;
+}
+
+.pomodoro-mode{
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+  background-color: var(--toolCardText);
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.pomodoro-mode.is-active{
+  background-color: var(--pink);
+}
+
+.weather-app{
+  background-color: var(--weatherBodyBg);
+  padding: 40px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.weather-search-row{
+  display: flex;
+  gap: 10px;
+}
+
+.weather-search-input{
+  width: 250px;
+  height: 45px;
+  padding-left: 10px;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  color: var(--textColor);
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+  background-color: var(--inputBg);              
+}
+
+.weather-search-btn{
+  border: none;
+  outline: none;
+  height: 45px;
+  padding: 10px 30px;
+  font-size: 18px;
+  background-color: var(--toolCardText);
+  cursor: pointer;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.weather-locate-btn{
+  border: none;
+  outline: none;
+  height: 45px;
+  padding: 10px 30px;
+  font-size: 18px;
+  background-color: var(--toolCardText);
+  cursor: pointer;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.weather-card{
+  padding: 30px;
+  background-color: var(--toolCardText);
+  font-size: 18px;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.weather-state{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.weather-result-top{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.weather-location{
+  font-size: 28px;
+}
+
+.weather-icon{
+  font-size: 55px;
+}
+
+.weather-condition{
+  font-size: 18px;
+}
+
+.weather-temp{
+  font-size: 28px;
+}
+
+.weather-details{
+  display: flex;
+  justify-content:space-between;
+  padding: 40px;
+}
+
+.weather-detail{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.goals-app{
+  background-color: var(--goalsBodyBg);
+  padding: 40px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.goals-input-row{
+  display: flex;
+  gap: 10px;
+}
+
+.goals-input{
+  background: var(--inputBg);
+  border: 1px solid #00f2fe;
+  border-radius: 50px 0 50px 0px;
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 20px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  outline: none;
+}
+
+.goals-input:focus{
+  border-color: #00f2fe;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.goals-add-btn{
+  border: none;
+  outline: none;
+  padding: 14px 18px;
+  font-size: 18px;
+  background-color: var(--toolCardText);
+  cursor: pointer;
+  border: 1px solid #00f2fe;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.5), 
+                0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.goals-progress-block {
+  margin-top: 20px;
+}
+
+.goals-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--textColor);
+}
+
+.goals-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e5e5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.goals-progress-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--textColor);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.goal-item.completed .goal-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.goals-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  background-color: var(--toolCardText);
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.goal-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.goal-text {
+  font-size: 15px;
+  flex: 1;
+}
+
+.goal-item.completed .goal-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+@media (max-width: 1023px) {
+  .logo{
+    font-size: 12px;
+    padding: 2px 8px;
+
+  }
+  header{
+    padding: 28px 18px;
+  }
+  .themeBtn{
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 4px 4px;
+  }
+  .datetime{
+    font-size: 13px;
+    width: 100px;
+  }
+  .back-btn{
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 4px 4px;
+  }
+  .tool-header-title{
+    font-size: 6px;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+  .todo-input{
+    font-size: 14px;
+  }
+  .todo-add-btn{
+   font-size: 14px;
+  }
+  .todo-filter{
+    font-size: 12px;
+  }
+  .tool-header-icon{
+    font-size: 20px;
+  }
+  .tool-header-tag{
+    font-size: 12px;
+    width: 50px;
+  }
+  .planner-app{
+    width: 100%;
+    font-size: 12px;
+    padding: 10px 10px;
+  }
+  .planner-row{
+    gap: 10px;
+  }
+  .planner-time-span{
+    width: 60px;
+  }
+  .planner-row input{
+    font-size: 14px;
+  }
+  .quote-card{
+    width: 100%;
+    font-size: 16px;
+  }
+  .quote-btn{
+    padding: 20px 20px;
+  }
+  .pomodoro-modes{
+    display: flex;
+    flex-direction: column;
+  }
+  .pomodoro-mode{
+    font-size: 14px;
+  }
+  .weather-search-row{
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .weather-details{
+    flex-direction: column;
+  }
+  .weather-details{
+    padding: 5px;
+    gap: 40px;
+  
+}
+
+@media (max-width: 767px) {
+  .logo{
+    font-size: 12px;
+    padding: 2px 8px;
+
+  }
+  header{
+    padding: 28px 18px;
+  }
+  .themeBtn{
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 4px 4px;
+  }
+  .datetime{
+    font-size: 13px;
+    width: 100px;
+  }
+  .back-btn{
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 4px 4px;
+  }
+  .tool-header-title{
+    font-size: 6px;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+  .todo-input{
+    font-size: 14px;
+  }
+  .todo-add-btn{
+   font-size: 14px;
+  }
+  .todo-filter{
+    font-size: 12px;
+  }
+  .tool-header-icon{
+    font-size: 20px;
+  }
+  .tool-header-tag{
+    font-size: 12px;
+    width: 50px;
+  }
+  .planner-app{
+    width: 100%;
+    font-size: 12px;
+    padding: 10px 10px;
+  }
+  .planner-row{
+    gap: 10px;
+  }
+  .planner-time-span{
+    width: 60px;
+  }
+  .planner-row input{
+    font-size: 14px;
+  }
+  .quote-card{
+    width: 100%;
+    font-size: 16px;
+  }
+  .quote-btn{
+    padding: 20px 20px;
+  }
+  .pomodoro-modes{
+    display: flex;
+    flex-direction: column;
+  }
+  .pomodoro-mode{
+    font-size: 14px;
+  }
+  .weather-search-row{
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .weather-details{
+    flex-direction: column;
+  }
+  .weather-details{
+    padding: 5px;
+    gap: 40px;
+  }
+}
